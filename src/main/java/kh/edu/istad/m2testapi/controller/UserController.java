@@ -7,9 +7,7 @@ import kh.edu.istad.m2testapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
+
 
 import java.util.List;
 import java.util.UUID;
@@ -20,17 +18,21 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+    @GetMapping("/paging")
+    public Page<UserResponse> getAllUserWithPaging(
+            @RequestParam(required = false, defaultValue = "0") int pageNumber,
+            @RequestParam(required = false, defaultValue = "25") int pageSize
+    ){
+        return userService.getAllUserWithPaging(pageNumber,pageSize);
+    }
 
     @GetMapping
-    public Page<UserResponse> getAllWithPaging(
-            @PageableDefault(
-                    size = 5,
-                    sort = "id",
-                    direction = Sort.Direction.DESC
-            ) Pageable pageable
-    ) {
-        return userService.getAllWithPaging(pageable);
+    public List<UserResponse> getAllUser(){
+        return getAllUser();
     }
+
+
+
     @GetMapping("/{id}")
     public UserResponse getByID(@PathVariable UUID id){
         return userService.getByID(id);

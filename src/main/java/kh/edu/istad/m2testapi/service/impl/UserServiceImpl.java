@@ -6,10 +6,12 @@ import kh.edu.istad.m2testapi.repository.UserRepository;
 import kh.edu.istad.m2testapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
 
 import java.util.List;
 import java.util.UUID;
@@ -23,7 +25,8 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public Page<UserResponse> getAllWithPaging(Pageable pageable) {
+    public Page<UserResponse> getAllUserWithPaging(int pageNumber, int pageSize) {
+        Pageable pageable = PageRequest.of(pageNumber, pageSize);
         return userRepository.findAll(pageable)
                 .map(userMapper::mapUserToUserResponse);
     }
@@ -55,6 +58,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteUser(UUID id) {
+        if (!userRepository.existsById(id)){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User Not Found");
+        }
         userRepository.deleteById(id);
     }
 }
