@@ -19,6 +19,13 @@ repositories {
 }
 
 dependencies {
+    //swagger
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+
+    //scalar
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-scalar:3.2.1'
+
+
     // MapStruct and Lombok
 
     compileOnly("org.mapstruct:mapstruct:1.6.3")
