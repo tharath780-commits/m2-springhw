@@ -1,5 +1,8 @@
 package kh.edu.istad.m2testapi.service.impl;
+
+import kh.edu.istad.m2testapi.dto.UserCreateRequest;
 import kh.edu.istad.m2testapi.dto.UserResponse;
+import kh.edu.istad.m2testapi.dto.UserUpdateRequest;
 import kh.edu.istad.m2testapi.mapper.UserMapper;
 import kh.edu.istad.m2testapi.model.User;
 import kh.edu.istad.m2testapi.repository.UserRepository;
@@ -63,4 +66,39 @@ public class UserServiceImpl implements UserService {
         }
         userRepository.deleteById(id);
     }
-}
+    @Override
+    public UserResponse createUser(UserCreateRequest request) {
+
+        if (userRepository.existsByUsername(request.username())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Username already exists"
+            );
+        }
+        User user = userMapper.mapUserCreateUserRequest(request);
+
+        user.setIsActive(true);
+
+        User savedUser = userRepository.save(user);
+
+        return userMapper.mapUserToUserResponse(savedUser);
+    }
+
+    @Override
+    public UserResponse updateUser(UUID id, UserUpdateRequest request) {
+        User userUpdate = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found"));
+
+        if (!userUpdate.getUsername().equals(request.username())
+                && userRepository.existsByUsername(request.username())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Username already exists");
+        }
+
+        return userMapper.mapUserToUserResponse(
+                userRepository.save(userUpdate)
+        );
+    }
+    }
+
+

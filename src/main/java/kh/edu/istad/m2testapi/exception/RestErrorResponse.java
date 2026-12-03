@@ -15,6 +15,6 @@ import java.time.LocalDateTime;
 public class RestErrorResponse<T> {
      private String message;
      private Integer status;
-     private LocalDateTime timpstamp;
+     private LocalDateTime timestamp;
      private T details;
 }

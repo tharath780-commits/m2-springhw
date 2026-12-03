@@ -23,8 +23,8 @@ public class User {
     private String username;
     @Column(nullable = false)
     private String password;
-    @Column(nullable = false)
-    private Boolean isActive;
+   @Column(nullable = false)
+    private Boolean isActive = true;
 
     @OneToMany(mappedBy = "user")
     private List<Product> products;
