@@ -31,7 +31,7 @@ public class UserController {
 
     @GetMapping
     public List<UserResponse> getAllUser(){
-        return getAllUser();
+        return userService.getAllUser();
     }
 
 
@@ -40,11 +40,6 @@ public class UserController {
     public UserResponse getByID(@PathVariable UUID id){
         return userService.getByID(id);
     }
-    // CREATE user
-//    @PostMapping
-//    public User createUser(@RequestBody User user) {
-//        return userService.createUser(user);
-//    }
 
     // DELETE user
     @DeleteMapping("/{id}")
@@ -61,9 +56,9 @@ public class UserController {
     }
 
     @PatchMapping("/{id}")
-    public UserResponse updateUser(
+    public UserResponse updateUserById(
             @PathVariable UUID id,
             @Valid @RequestBody UserUpdateRequest request) {
-        return userService.updateUser(id, request);
+        return userService.updateUserById(id, request);
     }
 }

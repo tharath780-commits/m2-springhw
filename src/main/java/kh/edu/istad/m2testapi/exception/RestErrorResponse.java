@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @AllArgsConstructor
-
 @Builder
 public class RestErrorResponse<T> {
      private String message;

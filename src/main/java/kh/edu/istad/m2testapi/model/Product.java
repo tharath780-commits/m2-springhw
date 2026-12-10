@@ -1,8 +1,10 @@
 package kh.edu.istad.m2testapi.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Getter
@@ -14,28 +16,41 @@ import java.util.UUID;
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    @Column(length = 100, nullable = false)
+    @Column(
+            nullable = false,
+            length = 50
+    )
+
     private String name;
 
-    @Column(nullable = false)
-    private Double price;
-
-    @Column(columnDefinition = "TEXT")
+    @Column(
+            nullable = false,
+            columnDefinition = "TEXT"
+    )
     private String description;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
+    @Column(
+            nullable = false
+    )
+    @Positive
+
+    private BigDecimal price;
+
+    @Column(
+            nullable = false
+    )
+
+    private Integer quantity;
+
+    @Column(
+            nullable = false
+    )
+    private Boolean isAvailable;
 
     @ManyToOne
-    @JoinColumn(name = "category_id")
     private Category category;
-
-
-
-
 
 }

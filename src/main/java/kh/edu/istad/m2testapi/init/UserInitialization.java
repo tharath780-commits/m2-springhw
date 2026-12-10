@@ -33,7 +33,7 @@ public class UserInitialization {
         user2.setIsActive(true);
         User user3 = new User();
         user3.setName("Adminr");
-        user3.setUsername("admin");
+        user3.setUsername("adminr");
         user3.setPassword("8848");
         user3.setIsActive(true);
         User user4 = new User();

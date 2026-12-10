@@ -8,10 +8,7 @@ public record UserUpdateRequest(
 
         @NotBlank(message = "Username is required")
         @Size(min = 3, max = 32)
-        String username,
-
-        @NotBlank(message = "Email is required")
-        @Email(message = "dak email ah poy")
-        String email
+        String name,
+        boolean isActive
 
 ) {}

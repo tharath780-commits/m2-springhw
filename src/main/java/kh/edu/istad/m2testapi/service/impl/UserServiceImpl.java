@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -25,7 +26,6 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-
 
     @Override
     public Page<UserResponse> getAllUserWithPaging(int pageNumber, int pageSize) {
@@ -55,11 +55,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User createUser(User user) {
-        return userRepository.save(user);
-    }
-
-    @Override
     public void deleteUser(UUID id) {
         if (!userRepository.existsById(id)){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User Not Found");
@@ -67,38 +62,47 @@ public class UserServiceImpl implements UserService {
         userRepository.deleteById(id);
     }
     @Override
-    public UserResponse createUser(UserCreateRequest request) {
-
-        if (userRepository.existsByUsername(request.username())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Username already exists"
-            );
+    public UserResponse createUser(UserCreateRequest userCreateRequest) {
+        // validate username
+        /*userRepository.findByUsername(userCreateRequest.username())
+                .ifPresent(user -> {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+                });*/
+        if (userRepository.checkUsername(userCreateRequest.username())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
         }
-        User user = userMapper.mapUserCreateUserRequest(request);
 
+        // validate password
+
+        // transfer or map dto to entity
+        User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
         user.setIsActive(true);
 
+        // save into database
         User savedUser = userRepository.save(user);
 
+        // response as DTO
         return userMapper.mapUserToUserResponse(savedUser);
     }
 
     @Override
-    public UserResponse updateUser(UUID id, UserUpdateRequest request) {
-        User userUpdate = userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User not found"));
+    public UserResponse updateUserById(UUID id, UserUpdateRequest userUpdateRequest) {
+        // validate user ID
+        User updateUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
-        if (!userUpdate.getUsername().equals(request.username())
-                && userRepository.existsByUsername(request.username())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Username already exists");
-        }
+        // transfer or map dto to entity (load from database)
+        updateUser.setName(userUpdateRequest.name());
+        updateUser.setIsActive(userUpdateRequest.isActive());
 
-        return userMapper.mapUserToUserResponse(
-                userRepository.save(userUpdate)
-        );
+        /*
+         * if updateUser has value of primary key, operation will be updated
+         * if updateUser has no value of primary key, operation will be created
+         */
+        User updatedUser = userRepository.save(updateUser);
+
+        return userMapper.mapUserToUserResponse(updatedUser);
     }
-    }
+}
 
 

@@ -18,9 +18,8 @@ public interface UserService {
 
     List <UserResponse> getAllUser();
     UserResponse getByID(UUID id);
-    User createUser(User user);
     void deleteUser(UUID id);
 
-    UserResponse createUser(UserCreateRequest request);
-    UserResponse updateUser(UUID id, UserUpdateRequest request);
+    UserResponse createUser(UserCreateRequest userCreateRequest);
+    UserResponse updateUserById(UUID id, UserUpdateRequest userUpdateRequest);
 }

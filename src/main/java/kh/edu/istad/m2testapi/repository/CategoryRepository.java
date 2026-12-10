@@ -1,10 +1,27 @@
 package kh.edu.istad.m2testapi.repository;
 
 import kh.edu.istad.m2testapi.model.Category;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+import java.util.List;
+
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
+
+    @Transactional
+    @Modifying
+    @Query("UPDATE Category c SET c.icon  =:icon WHERE c.id =:id")
+    Category updateCategoryIcon(Integer id, String icon);
+
+
+    @Query("SELECT c FROM Category c WHERE lower(c.name) LIKE %?#{[0].toLowerCase()}%")
+    List<Category> filterCategories(String name, Sort sort);
+
+    boolean existsByNameIgnoreCase(String name);
+
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Integer id);
 
 }

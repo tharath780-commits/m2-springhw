@@ -1,13 +1,9 @@
 package kh.edu.istad.m2testapi.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
@@ -19,11 +15,17 @@ import java.util.UUID;
 
 public class Customer {
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(nullable = false, unique = true, length = 12)
     private String phoneNumber;
-    @Column(nullable = false,unique = true, length = 82)
+    @Column(nullable = false, unique = true, length = 60)
     private String email;
     private String address;
+    @Column(nullable = false)
+    private Boolean isDeleted;
+
+    @OneToOne
+    private User user;
 
 }

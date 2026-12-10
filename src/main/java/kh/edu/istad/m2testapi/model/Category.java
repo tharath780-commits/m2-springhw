@@ -18,12 +18,14 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(length = 30)
+    @Column(
+            nullable = false
+    )
     private String name;
 
-    @Column(length = 255)
     private String icon;
 
     @OneToMany(mappedBy = "category")
     private List<Product> products;
+
 }
